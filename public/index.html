@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plant Health Explorer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>🌿 Plant Health Explorer</h1>
+
+  <video id="webcam" autoplay playsinline muted></video>
+  <img id="uploadPreview" alt="Uploaded preview" hidden>
+  <canvas id="canvas" hidden></canvas>
+
+  <div class="controls">
+    <button id="startCameraBtn">Start Camera</button>
+    <button id="switchCameraBtn" hidden>Switch Camera</button>
+    <button id="captureBtn">Capture & Analyze</button>
+    <button id="takePhotoBtn">Take Photo</button>
+    <input type="file" id="uploadImage" accept="image/*" capture="environment">
+  </div>
+
+  <h2 id="prediction"></h2>
+  <p id="confidence"></p>
+
+  <div id="aiResponse"></div>
+  <div id="results" aria-live="polite"></div>
+
+  <!-- Loading overlay shown during prediction/explain -->
+  <div id="loading" hidden>
+    <div class="loading-backdrop"></div>
+    <div class="loading-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="loading-text">Analyzing image…</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
